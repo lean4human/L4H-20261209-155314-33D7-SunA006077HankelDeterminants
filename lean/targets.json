@@ -24,6 +24,30 @@
           "value": "猜想精确刻画行列式为零的阶数。在其余每个指标 n 上，它确定行列式的符号及其中因子 2 的确切幂次，并断言行列式可被 6^n 整除。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the sum contains k = 0, the determinant has one entry, and the normalized value is 1. Index 1 falls in the zero branch and index 2 in the other nonzero residue class.",
+        "correspondence": {
+          "conclusion": "In residue class 1 the determinant is zero. In classes 0 and 2, its signed value divided by 6^n is a positive odd integer.",
+          "correspondence": "The target uses natural division for the two floors, finite indices for the sum and matrix, and an exact integer witness identity for the signed quotient.",
+          "definitions": "The literal integer finite sum defines w_n, and the matrix with entry w_(i+j) for 0 ≤ i, j ≤ n defines W(n) by its determinant.",
+          "hypotheses": "The index ranges over all nonnegative integers. The two implications assume respectively n congruent to 1 modulo 3 and n congruent to 0 or 2 modulo 3.",
+          "reviewer": "site-review-ntFOrZ-EFDMYbAqt2TnL48kDEkv6fX-eBYY9Ebi4iFw",
+          "scope": "The target covers the complete v5 Conjecture 3.16. The archive separately identifies a later prime congruence with its own conclusion.",
+          "source_statement": "Sun, arXiv:1308.2900v5, p. 17, Conjecture 3.16, including equation (3.27) and its following sentence. Remark 3.16 identifies the sequence."
+        },
+        "dependencies": "The target imports Mathlib parity, natural binomial coefficients, and matrix determinants. Both problem-specific definitions are given directly in the target.",
+        "domains": "The index, exponents, and matrix indices are natural numbers. Moments, determinants, and the odd witness have integer type.",
+        "evidence": {
+          "audit_sha256": "c33f60d1160c8729aec96886a5e96e925d83ee614ff723453784362e79237a05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "23e2c0d8b2e858fff37dfd3c234760b945317c3b977e732913a4799f27d684e7"
+        },
+        "nonvacuity": "Indices 0, 1, and 2 realize all three residue classes. The determinant is defined for each index and 6^n is always positive.",
+        "preparer": "site-publication-350568f671ad6b85302ce4155cbf9f99ed52d280",
+        "reviewer": "site-review-ntFOrZ-EFDMYbAqt2TnL48kDEkv6fX-eBYY9Ebi4iFw",
+        "source_sha256": "7dc816cc11712129e3fd1fc31d25c6e4f70807181e02298604ff851417868f4a",
+        "target_digest": "91a3e6908cfb0f7a207ca05a78d8dd0f8f2788004fc29d48a6f3ad99bd6c3217"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "350568f671ad6b85302ce4155cbf9f99ed52d280",
         "sha256": "7dc816cc11712129e3fd1fc31d25c6e4f70807181e02298604ff851417868f4a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91a3e6908cfb0f7a207ca05a78d8dd0f8f2788004fc29d48a6f3ad99bd6c3217"
     }
   }
