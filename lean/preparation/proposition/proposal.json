@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n=0,1,2,\\ldots$, define the integer sequence $(w_n)$ and its Hankel determinants by\n\n$$\nw_n=\\sum_{k=0}^{\\lfloor n/3\\rfloor}(-1)^k 3^{n-3k}\n\\binom{n}{3k}\\binom{2k}{k}\\binom{3k}{k},",
+      "id": "moment-definition",
+      "lean_fragment": "def sunA006077Moment (n : ℕ) : ℤ :=\n  Finset.sum (Finset.range (n / 3 + 1)) fun k =>\n    (-1 : ℤ) ^ k * 3 ^ (n - 3 * k) * (Nat.choose n (3 * k) : ℤ) *\n      (Nat.choose (2 * k) k : ℤ) * (Nat.choose (3 * k) k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "W(n)=\\det\\bigl[w_{i+j}\\bigr]_{0\\le i,j\\le n}.\n$$\n\nThe sum includes both endpoints. The determinant is over $\\mathbb{Z}$ and has size $(n+1)\\times(n+1)$.",
+      "id": "hankel-definition",
+      "lean_fragment": "noncomputable def sunA006077Hankel (n : ℕ) : ℤ :=\n  (Matrix.of fun i j : Fin (n + 1) => sunA006077Moment (i.val + j.val)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 0$, if $n\\equiv 1\\pmod{3}$ then $W(n)=0$.",
+      "id": "zero-residue",
+      "lean_fragment": "  ∀ n : ℕ,\n    (n % 3 = 1 → sunA006077Hankel n = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n\\equiv 0$ or $2\\pmod{3}$, prove that $(-1)^{\\lfloor(n+1)/3\\rfloor}W(n)/6^n$ is a positive odd integer. In the latter two residue classes, this is equivalent to the existence of a positive odd integer $z$ satisfying\n\n$$\n(-1)^{\\lfloor(n+1)/3\\rfloor}W(n)=6^n z.\n$$",
+      "id": "positive-odd-quotient",
+      "lean_fragment": "    (n % 3 ≠ 1 → ∃ z : ℤ, 0 < z ∧ Odd z ∧\n      (-1 : ℤ) ^ ((n + 1) / 3) * sunA006077Hankel n = 6 ^ n * z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-350568f671ad6b85302ce4155cbf9f99ed52d280",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the moment sequence and its integer Hankel determinants, then expresses both branches for every natural index using an exact integer witness for the normalized quotient.",
+      "credit": "Zhi-Wei Sun posed Conjecture 3.16 in v5. The archive records the later credit to C. Krattenthaler for the vanishing branch. The pinned TrureTuring result supplies the full formal proof.",
+      "motivation": "The Hankel determinants of OEIS A006077 show different behavior in the three residue classes modulo three. The conjecture specifies their vanishing and the arithmetic of the surviving values.",
+      "statement": "Prove that for every integer $n\\ge 0$, if $n\\equiv 1\\pmod{3}$ then $W(n)=0$. If $n\\equiv 0$ or $2\\pmod{3}$, prove that $(-1)^{\\lfloor(n+1)/3\\rfloor}W(n)/6^n$ is a positive odd integer. In the latter two residue classes, this is equivalent to the existence of a positive odd integer $z$ satisfying\n\n$$\n(-1)^{\\lfloor(n+1)/3\\rfloor}W(n)=6^n z.\n$$",
+      "title": "Sun’s Conjecture 3.16 on Hankel determinants of OEIS A006077"
+    },
+    "zh": {
+      "contribution": "目标定义整数矩序列及其汉克尔行列式，覆盖所有自然数指标上的两个分支，并用整数见证表达归一化商的正奇性。",
+      "credit": "孙智伟在 v5 提出猜想 3.16。档案记载后续版本将零分支归功于 C. Krattenthaler，固定的 TrureTuring 声明形式化证明完整命题。",
+      "motivation": "OEIS A006077 的汉克尔行列式随指标模三的余数而变化。猜想刻画何时为零，并确定其余情形的归一化带符号商的算术性质。",
+      "statement": "证明对每个非负整数 $n$，若 $n\\equiv 1\\pmod{3}$，则 $W(n)=0$。若 $n\\equiv 0$ 或 $2\\pmod{3}$，则 $(-1)^{\\lfloor(n+1)/3\\rfloor}W(n)/6^n$ 是正奇整数。在后两类指标上，这等价于存在正奇整数 $z$ 满足\n\n$$\n(-1)^{\\lfloor(n+1)/3\\rfloor}W(n)=6^n z.\n$$",
+      "title": "孙智伟猜想 3.16：OEIS A006077 数列的汉克尔行列式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155314-33D7-SunA006077HankelDeterminants",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the sum contains k = 0, the determinant has one entry, and the normalized value is 1. Index 1 falls in the zero branch and index 2 in the other nonzero residue class.",
+    "correspondence": {
+      "conclusion": "In residue class 1 the determinant is zero. In classes 0 and 2, its signed value divided by 6^n is a positive odd integer.",
+      "correspondence": "The target uses natural division for the two floors, finite indices for the sum and matrix, and an exact integer witness identity for the signed quotient.",
+      "definitions": "The literal integer finite sum defines w_n, and the matrix with entry w_(i+j) for 0 ≤ i, j ≤ n defines W(n) by its determinant.",
+      "hypotheses": "The index ranges over all nonnegative integers. The two implications assume respectively n congruent to 1 modulo 3 and n congruent to 0 or 2 modulo 3.",
+      "reviewer": "site-review-ntFOrZ-EFDMYbAqt2TnL48kDEkv6fX-eBYY9Ebi4iFw",
+      "scope": "The target covers the complete v5 Conjecture 3.16. The archive separately identifies a later prime congruence with its own conclusion.",
+      "source_statement": "Sun, arXiv:1308.2900v5, p. 17, Conjecture 3.16, including equation (3.27) and its following sentence. Remark 3.16 identifies the sequence."
+    },
+    "dependencies": "The target imports Mathlib parity, natural binomial coefficients, and matrix determinants. Both problem-specific definitions are given directly in the target.",
+    "domains": "The index, exponents, and matrix indices are natural numbers. Moments, determinants, and the odd witness have integer type.",
+    "nonvacuity": "Indices 0, 1, and 2 realize all three residue classes. The determinant is defined for each index and 6^n is always positive.",
+    "preparer": "site-publication-350568f671ad6b85302ce4155cbf9f99ed52d280",
+    "reviewer": "site-review-ntFOrZ-EFDMYbAqt2TnL48kDEkv6fX-eBYY9Ebi4iFw",
+    "source_sha256": "7dc816cc11712129e3fd1fc31d25c6e4f70807181e02298604ff851417868f4a",
+    "target_digest": "91a3e6908cfb0f7a207ca05a78d8dd0f8f2788004fc29d48a6f3ad99bd6c3217"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "§3, p. 17, Conjecture 3.16 (2013-08-21), including equation (3.27) and the following sentence. Remark 3.16 identifies the sequence.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed this conjecture in v5. In v6, Remark 3.16 credits Christian Krattenthaler with the vanishing for n congruent to 1 modulo 3. The cited TrureTuring formalization covers that vanishing and the positive odd quotient for both remaining residue classes.",
+    "revision": "350568f671ad6b85302ce4155cbf9f99ed52d280",
+    "sha256": "7dc816cc11712129e3fd1fc31d25c6e4f70807181e02298604ff851417868f4a"
+  },
+  "source_digest": "7dc816cc11712129e3fd1fc31d25c6e4f70807181e02298604ff851417868f4a",
+  "sources": {
+    "README.md": {
+      "sha256": "7dc816cc11712129e3fd1fc31d25c6e4f70807181e02298604ff851417868f4a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Parity\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\n/-- The integer sequence in Sun's Conjecture 3.16 (arXiv:1308.2900v5). -/\ndef sunA006077Moment (n : ℕ) : ℤ :=\n  Finset.sum (Finset.range (n / 3 + 1)) fun k =>\n    (-1 : ℤ) ^ k * 3 ^ (n - 3 * k) * (Nat.choose n (3 * k) : ℤ) *\n      (Nat.choose (2 * k) k : ℤ) * (Nat.choose (3 * k) k : ℤ)\n\n/-- The Hankel determinant with row and column indices from zero to n. -/\nnoncomputable def sunA006077Hankel (n : ℕ) : ℤ :=\n  (Matrix.of fun i j : Fin (n + 1) => sunA006077Moment (i.val + j.val)).det\n\n/-- Equation (3.27) and the positive odd quotient assertion that follows it. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (n % 3 = 1 → sunA006077Hankel n = 0) ∧\n    (n % 3 ≠ 1 → ∃ z : ℤ, 0 < z ∧ Odd z ∧\n      (-1 : ℤ) ^ ((n + 1) / 3) * sunA006077Hankel n = 6 ^ n * z)\n",
+    "state": "preparing",
+    "target_digest": "91a3e6908cfb0f7a207ca05a78d8dd0f8f2788004fc29d48a6f3ad99bd6c3217"
+  },
+  "target_id": "proposition"
+}

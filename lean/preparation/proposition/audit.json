@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the sum has the single summand k = 0 with value 1. If n is a multiple of three, the last exponent n - 3*k is zero.",
+      "clause": "moment-definition",
+      "conclusion": "The right-hand side defines an integer moment for each n. Finset.range (n / 3 + 1) implements the inclusive upper limit, and the binomial values are cast to integers before multiplication.",
+      "definitions": "The summation starts at zero, ends at floor(n/3), and multiplies (-1)^k, 3^(n-3k), and the three binomials with arguments (n,3k), (2k,k), and (3k,k).",
+      "dependencies": "The sequence only uses finite sums, natural binomial coefficients, and integer arithmetic. Its formula is fully present in the frozen Lean file.",
+      "hypotheses": "There are no extra hypotheses on the natural index. The summation range ensures 3*k is at most n, so subtraction in the exponent has its ordinary nonnegative value.",
+      "nonvacuity": "The summation range contains k = 0 for every n, including n = 0, so every natural index has a moment defined by the stated formula.",
+      "quantifiers": "The paper defines the sequence at every index 0, 1, 2, and so on. The Lean function takes one natural number.",
+      "scope_and_credit": "Sun defines these moments in Conjecture 3.16. Remark 3.16 identifies the sequence as OEIS A006077.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the matrix is one by one and its sole entry is w_0. The last row and column have index n and give w_(2n) at their intersection.",
+      "clause": "hankel-definition",
+      "conclusion": "The determinant is taken over the integers on an (n+1)-by-(n+1) matrix, as in the paper and in sunA006077Hankel.",
+      "definitions": "The matrix entry at row i and column j is the integer moment w indexed by i+j. Matrix.of builds this same matrix before determinant evaluation.",
+      "dependencies": "The determinant depends on the frozen moment definition, the standard finite index type, and the imported Mathlib determinant over integers.",
+      "hypotheses": "The determinant uses the integer sequence at all natural indices. The definitions impose no extra conditions on n, i, or j beyond the two finite index ranges.",
+      "nonvacuity": "For all n there is a row and column indexed by zero. Since the moments are defined for every natural, every matrix entry is specified.",
+      "quantifiers": "For each natural n, rows and columns independently run over 0 through n. Both Lean indices have type Fin (n + 1).",
+      "scope_and_credit": "Sun defines W(n) in Conjecture 3.16 with the Hankel convention given earlier on page 15. The Lean definition implements that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least admissible index is 1. At n = 0 the antecedent is false and the other conjunct governs.",
+      "clause": "zero-residue",
+      "conclusion": "Equation (3.27) asserts the implication from that residue condition to W(n) = 0. The first conjunct has this direction.",
+      "definitions": "W(n) denotes the integer determinant from the previous clause. Natural remainder modulo 3 expresses the paper’s congruence condition.",
+      "dependencies": "The branch uses the integer determinant and the natural remainder operation. Its statement is independent of how the positive odd witness is constructed.",
+      "hypotheses": "The antecedent is exactly n congruent to 1 modulo 3, recorded by n % 3 = 1. The definition imposes no extra restriction.",
+      "nonvacuity": "The residue condition is realized at n = 1 and at every index of the form 3m+1 with m natural.",
+      "quantifiers": "The outer universal quantifier takes every nonnegative integer as a Lean natural number, including zero.",
+      "scope_and_credit": "Sun states this branch in v5. The source archive records that v6 Remark 3.16 credits C. Krattenthaler with its vanishing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index 0 is in this branch and has sign exponent 0, W(0) = 1, and witness 1. Index 2 is the least member of the other admissible class and has sign exponent 1.",
+      "clause": "positive-odd-quotient",
+      "conclusion": "Multiplying the paper’s signed quotient by 6^n gives the witness identity in Lean. Since 6^n is positive, division by it recovers exactly the positive odd integer z.",
+      "definitions": "Natural division (n+1)/3 gives the floor in the sign. Odd is integer oddness and the proof obligation separately asserts that z is strictly positive.",
+      "dependencies": "The witness statement uses the frozen determinant and standard integer parity, order, and exponentiation. Rational division is represented by the exact integral identity.",
+      "hypotheses": "The condition n % 3 ≠ 1 is equivalent to residue 0 or 2, because the natural remainder modulo 3 is one of 0, 1, and 2.",
+      "nonvacuity": "Both residue classes occur, at indices 0 and 2 in particular. The factor 6^n is positive for every such index, so the quotient is defined.",
+      "quantifiers": "For each natural n in the two stated residue classes, Lean asks for an integer z, which may depend on n.",
+      "scope_and_credit": "The sentence following (3.27) in Sun’s v5 states the whole positive odd quotient branch. The pinned TrureTuring result covers both this branch and the zero branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "23e2c0d8b2e858fff37dfd3c234760b945317c3b977e732913a4799f27d684e7",
+  "repository": "lean4human/L4H-20261209-155314-33D7-SunA006077HankelDeterminants",
+  "reviewer_operation": "site-review-ntFOrZ-EFDMYbAqt2TnL48kDEkv6fX-eBYY9Ebi4iFw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four anchored clauses cover the complete mathematical content of the frozen manuscript at revision 1 and of v5 Conjecture 3.16. They account for the inclusive moment sum, the integer Hankel determinant, the residue-1 implication (3.27), and the signed quotient asserted in the next sentence for both other residues, including the index zero. Remark 3.16 identifies the sequence. This correspondence judgment concerns the mathematical obligations.",
+  "source_digest": "7dc816cc11712129e3fd1fc31d25c6e4f70807181e02298604ff851417868f4a",
+  "target_id": "proposition"
+}
