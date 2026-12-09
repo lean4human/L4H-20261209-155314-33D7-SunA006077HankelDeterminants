@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155314-33D7-SunA006077HankelDeterminants",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n\\ge 0$, if $n\\equiv 1\\pmod{3}$ then $W(n)=0$. If $n\\equiv 0$ or $2\\pmod{3}$, prove that $(-1)^{\\lfloor(n+1)/3\\rfloor}W(n)/6^n$ is a positive odd integer. In the latter two residue classes, this is equivalent to the existence of a positive odd integer $z$ satisfying\n\n$$\n(-1)^{\\lfloor(n+1)/3\\rfloor}W(n)=6^n z.\n$$",
+          "title": "Sun’s Conjecture 3.16 on Hankel determinants of OEIS A006077",
+          "value": "The conjecture determines exactly which sizes give a zero determinant. At each remaining index n it gives the sign and the exact exponent of 2 dividing the determinant, and asserts divisibility by 6^n."
+        },
+        "zh": {
+          "statement": "证明对每个非负整数 $n$，若 $n\\equiv 1\\pmod{3}$，则 $W(n)=0$。若 $n\\equiv 0$ 或 $2\\pmod{3}$，则 $(-1)^{\\lfloor(n+1)/3\\rfloor}W(n)/6^n$ 是正奇整数。在后两类指标上，这等价于存在正奇整数 $z$ 满足\n\n$$\n(-1)^{\\lfloor(n+1)/3\\rfloor}W(n)=6^n z.\n$$",
+          "title": "孙智伟猜想 3.16：OEIS A006077 数列的汉克尔行列式",
+          "value": "猜想精确刻画行列式为零的阶数。在其余每个指标 n 上，它确定行列式的符号及其中因子 2 的确切幂次，并断言行列式可被 6^n 整除。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "§3, p. 17, Conjecture 3.16 (2013-08-21), including equation (3.27) and the following sentence. Remark 3.16 identifies the sequence.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed this conjecture in v5. In v6, Remark 3.16 credits Christian Krattenthaler with the vanishing for n congruent to 1 modulo 3. The cited TrureTuring formalization covers that vanishing and the positive odd quotient for both remaining residue classes.",
+        "revision": "350568f671ad6b85302ce4155cbf9f99ed52d280",
+        "sha256": "7dc816cc11712129e3fd1fc31d25c6e4f70807181e02298604ff851417868f4a"
+      },
+      "state": "preparing",
+      "target_digest": "91a3e6908cfb0f7a207ca05a78d8dd0f8f2788004fc29d48a6f3ad99bd6c3217"
+    }
+  }
 }
